@@ -140,6 +140,14 @@ BarWidget {
 
   // Japanese numerals for the workspace slots (10 shows as 十).
   readonly property var kanjiDigits: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
+  // "script": "hiragana" in shell.json spells out the active workspace's number;
+  // the others are digits, so the row stays even and fits the bar.
+  readonly property bool hiragana: root.setting("script", "") === "hiragana"
+  readonly property var hiraganaDigits: ["いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう", "じゅう"]
+  function label(slot, active) {
+    if (!root.hiragana) return root.kanji(slot)
+    return active && slot >= 1 && slot <= hiraganaDigits.length ? hiraganaDigits[slot - 1] : String(slot)
+  }
   function kanji(slot) {
     return slot >= 1 && slot <= kanjiDigits.length ? kanjiDigits[slot - 1] : String(slot)
   }
@@ -279,14 +287,14 @@ BarWidget {
         Layout.topMargin: firstGuest && root.vertical ? Style.space(6) : 0
 
         bar: root.bar
-        text: root.kanji(slot)
+        text: root.label(slot, shown)
         // The active workspace keeps its kanji, drawn in the theme accent.
         active: shown
         activeColor: Commons.Color.accent
         opacity: occupied || shown ? 1 : 0.5
         horizontalMargin: 6
         verticalPadding: 6
-        fixedWidth: root.vertical ? root.barSize : Style.space(20)
+        fixedWidth: root.vertical ? root.barSize : Style.space(root.hiragana && shown ? 10 + 12 * text.length : 20)
         fixedHeight: root.barSize
         onPressed: function() {
           if (shown) root.cycleLayout()
