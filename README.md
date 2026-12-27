@@ -24,7 +24,10 @@ omarchy plugin enable omarchy.workspaces
 omarchy plugin remove d4rk0n3.workspaces
 ```
 
-Goes well with the [Murasaki theme](https://github.com/D4RK0N3dev/omarchy-murasaki-theme).
+## Goes well with
+
+- [Murasaki](https://github.com/D4RK0N3dev/omarchy-murasaki-theme): the dark violet theme this was made for
+- [Kotoba](https://github.com/D4RK0N3dev/omarchy-kotoba): a Japanese word of the day in the bar
 
 ## License
 
