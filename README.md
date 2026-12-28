@@ -17,16 +17,17 @@ omarchy plugin disable omarchy.workspaces
 
 The second command hides the stock workspaces so you don't see both.
 
-## Hiragana
+## Hiragana or katakana
 
-To read the active number in hiragana (いち, に, さん) instead of kanji, add
-`"script": "hiragana"` to the widget's entry in `~/.config/omarchy/shell.json`:
+To read the active number in hiragana (いち, に, さん) or katakana (イチ, ニ, サン)
+instead of kanji, set `script`:
 
-```json
-{ "id": "d4rk0n3.workspaces", "script": "hiragana" }
+```bash
+omarchy bar set d4rk0n3.workspaces script hiragana
 ```
 
-The other workspaces show as digits, to save space.
+It takes `kanji` (the default), `hiragana` or `katakana`. `kana` works too and
+means hiragana here. The other workspaces show as digits, to save space.
 
 ![Hiragana workspaces](assets/hiragana.png)
 
